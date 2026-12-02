@@ -28,7 +28,7 @@ Desktop Blender 5.2.3 LTS (Apple M4) and the `bpy` 5.2.1 module. 119 tests pass 
 | Precomputed calibration | every spectral preset has a current entry; a live calibration of Lake reproduces the stored seed, wave scale (0.1 %) and foam coverage | - |
 | White-water particle count (flow_around_obstacle, frame 40) | Mantaflow default emission: 0.41 M spray, 4.37 M foam, 9.95 M bubbles; at High the load crashed Blender (particle array overflow). FlowFX emission at High: obstacle 0.009 M spray, 0.13 M foam, 2.2 M bubbles; waterfall 0.68 / 0.81 / 0.59 M; rapids 0.07 / 0.11 / 0.08 M; dam break 0.014 / 0.004 M; all load and render | - |
 | Mantaflow quality (dam break, 48 frames, Apple M4) | Standard 200 cells across, 23 s; High 300, 90 s (4.0x); Cinematic 400, 209 s (9.2x) | - |
-| Boat wake | the hull brush makes waves (to 0.65 m under the hull); the outer edge of the wake opens at 18.7 deg (Kelvin 19.47 deg) | brushes ignored: flat canvas |
+| Boat wake | the hull brush makes waves (to 0.65 m under the hull); the outer edge of the wake opens at 18.7 deg (Kelvin 19.47 deg); your own animated boat on the 50 m still-water canvas, 18.2 deg (Dynamic Paint wave speed scales with the canvas size, so the fit uses it) | brushes ignored: flat canvas |
 | Dynamic Paint wave speed | front speed 2.17 cells per frame per unit `wave_speed` (20.3 m/s on a 100 m, 256-cell canvas at 24 fps) | - |
 | Flowing-water turbulence | Noise detail 8, roughness 0.5: mean-square slope 0.44 per unit of noise space (detail 4: 0.34, detail 6: 0.42) | - |
 

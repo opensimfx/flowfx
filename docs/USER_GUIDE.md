@@ -39,14 +39,27 @@ wave settings, the target height or the Blender minor version is calibrated live
 **Bake.** `Bake` writes `flowfx_disp_####.exr` for the scene frame range (R,G horizontal displacement, B height, A foam) under
 `<cache>/<uid>/spectral/`, for use in other tools. It is optional; the live modifier already renders.
 
+**Seamless loops.** Set **Loop** (Cache and Bake) to a number of frames and press **Bake**: FlowFX bakes a loop
+that plays forever, foam included, for looping backgrounds, game textures and motion graphics. Frame *start + Loop*
+is exactly frame *start* again, the step across the seam is like any other frame step, and the sea keeps its wave
+height and its speed through the loop. A loop has to span a few wave periods to keep moving like the live sea (it
+crossfades two moments of the ocean, and over a short loop the sea changes too little for the blend to move): the
+panel shows the minimum, 3 peak wave periods from the wind (Small Waves: 211 frames at 24 fps; a moderate sea:
+about 630). The loop plays on the surface through a *FlowFX Loop* modifier while the live waves are muted; **Remove
+Loop** gives them back, and so does changing the sea's settings (the loop would be stale). The baked files are
+`flowfx_loop_####.exr` under `<cache>/<uid>/spectral/`, in the same layout as the plain bake. 0 bakes the frame range
+as before.
+
 **Tile size.** Ocean waves repeat every `extent_m` metres. Use `repeat_x/y` on the modifier or a larger extent to hide tiling.
 
 ## Still water and wakes (Interaction)
 
 `still_water` and `boat_wake` create a Dynamic Paint Waves canvas. Boat Wake also builds a stand-in hull that crosses the
 canvas at the preset speed (6 m/s): an 8 m motorboat whose hull makes the wake and paints a white wash that fades
-behind it. To use your own boat, give it the Obstacle role, copy the hull's Dynamic Paint brush settings, and delete
-the stand-in. Select
+behind it. To use your own boat, animate it across the canvas (start it off the canvas, so it sails in rather than
+appearing in the water), give it the Obstacle role and delete the stand-in: Obstacle measures how fast it moves and
+fits the wake to it, so the V opens at the Kelvin angle for that speed (measured on still water: 18.2 deg for
+19.47 deg) and the white wash follows it. On a canvas with several boats the wake suits the last one assigned. Select
 objects, **Roles and Coupling, Obstacle**: each becomes a brush. Play the timeline from the first frame; Dynamic Paint
 solves the waves frame by frame and caches itself. Save the file before rendering a still frame: with an unsaved
 file the cache lives in memory, which the renderer cannot read, and the canvas renders flat (animation renders
@@ -102,6 +115,20 @@ Select objects, choose a role:
 
 **Floater**: select an object, set its mass, **Bake Floater**. FlowFX integrates a 6-DOF body floating on the active body (the Ocean
 surface for spectral bodies, flat water otherwise) and keys location and rotation for the frame range. No collisions between objects.
+
+**Splashes**: put the 3D cursor where something hits the water, go to the frame it lands, choose *Splash*,
+*Explosion* or *Drop*, set the radius (and the height of the dip it pushes in) and press **Splash at Cursor**.
+
+- Rivers and floods (Heightfield) take it at their next bake: the water is pushed out of a dip into a ring that then
+  spreads as a wave; no water is added or lost (a drop adds its own). Re-bake after adding or clearing splashes.
+- Still water and wake canvases (Interaction) react at once: each splash becomes a hidden brush that plunges into the
+  canvas on its frame. Measured on the still-water preset: a 1 m splash with a 0.3 m dip raises a 0.32 m ring; a
+  wider splash makes a taller ring for the same dip.
+- Ocean surfaces (Spectral) ignore splashes; add a Fluid body for close-up splashes on the sea.
+
+Splashes are stored in the scene and saved with the file. Other add-ons and scripts can send them with
+`flowfx.api.add_impulse(kind="EXPLOSION", position=(x, y, z), radius=3.0, t=seconds_after_start)`.
+**Clear Splashes** removes them all.
 
 ## Shading and compositing
 

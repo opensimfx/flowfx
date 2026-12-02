@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.2.0 (2026-12-03)
+
+- **Splashes, explosions and drops:** *Splash at Cursor* (Roles and Coupling) disturbs the water on the current
+  frame. Rivers and floods bake it in as a dip and a ring wave that spreads with the flow and conserves water
+  (measured: the dip matches the set height within 7 %, the ring spreads outward every frame). Still water reacts
+  at once through a hidden Dynamic Paint brush. Splashes are saved in the scene, and `flowfx.api.add_impulse` now
+  stores them too, so other add-ons can make splashes.
+- **Wakes for your own boat:** giving a moving object the Obstacle role now fits the wake to its speed (Kelvin angle,
+  hull wave strength, white wash), so you no longer copy settings from the stand-in hull. Measured: 18.2 deg for
+  Kelvin's 19.47 deg on the still-water canvas.
+- **Fixed:** wakes on canvases other than the 100 m boat-wake one opened at the wrong angle (9 deg on the 50 m
+  still-water canvas): Dynamic Paint's wave speed scales with the canvas size, not the cell size.
+
+- **Seamless looping oceans:** set *Loop* in Cache and Bake and the ocean bakes a loop that plays forever, foam
+  included. The seam is invisible (the wrap step matches any frame step), wave height and speed hold through the
+  loop (measured: the loop moves at 1.00x the live sea), and *Remove Loop* gives the live waves back. The panel shows
+  the minimum length (3 peak wave periods): shorter crossfaded loops barely move.
+
 ## 1.1.0 (2026-11-28)
 
 - **FLIP Fluids backend** (optional): with the FLIP Fluids add-on installed, *Use FLIP Fluids* solves a fluid

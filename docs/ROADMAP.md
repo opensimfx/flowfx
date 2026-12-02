@@ -9,7 +9,7 @@ Status as of 1.0.0 (2026-11-16): the three engines, coupling, shading and caches
 | M2 Fluid core | Domain builder, roles, obstacles, caches, six fluid presets, whitewater path | **Bakes validated** | Real bakes done: dam-break front within 4.9% of Ritter, river inflow at the design depth. Spray and foam render as instanced meshes (1.0). Left: calibrate estimates against real bakes, secondary particles to Point Clouds |
 | M3 Tank and events | Wavemaker, beach, guided up-res, surf, compositing, EEVEE | Partial | Guides (S1, S3); absorbing end; tsunami FLIP region; EEVEE parity |
 | M4 Heightfield | Solver, boundaries, rivers, flood, tsunami far field | **Solver and bake done** | Hand-off to a FLIP region; larger grids (compiled core). Shading from the flow sequence done in 1.0 |
-| M5 Coupling | Floaters, interaction, wake, Impulse API | Partial | Engines consuming impulses; floater collisions. Wake angle validated in 1.0 (18.7 deg against 19.47 deg) |
+| M5 Coupling | Floaters, interaction, wake, Impulse API | Partial | Floater collisions; impulses on spectral oceans. Wake angle validated in 1.0 (18.7 deg against 19.47 deg) |
 | M6 Release | Docs, FLIP Fluids adapter, performance, wheel, submission | **1.0 released**: docs, CI, upgrade path, look pass | Adapter, compiled core, extension platform submission, GN backend when Blender ships the nodes |
 
 ## Next steps in order
@@ -23,7 +23,8 @@ Status as of 1.0.0 (2026-11-16): the three engines, coupling, shading and caches
 3. ~~Decide on a compiled core (C++ or Numba wheel) based on target grid sizes~~ **Done**: the budget of 10 steps/s at
    1024 x 1024 is met by NumPy (14.3 steps/s) and the presets use grids of 100 x 100 to 200 x 50, so the solver stays in
    NumPy (`docs/SYSTEM_DESIGN.md (decision record 0006)`).
-4. Impulse consumption in heightfield and interaction engines (M5).
+4. ~~Impulse consumption in heightfield and interaction engines (M5)~~ **Done**: *Splash at Cursor* and
+   `add_impulse` (`tools/impulse_smoke.py`).
 5. ~~Real preview renders and a demo scene~~ **Done**: Cycles renders of one preset per engine and a demo scene
    (`docs/DEVELOPMENT.md (Preview renders)`, `examples/flowfx_demo.blend`).
 6. Close the spikes that a desktop bake unblocked: S1 (an Ocean-displaced mesh as an Effector Guide) and S3
