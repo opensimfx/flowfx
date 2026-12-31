@@ -7,12 +7,12 @@ alongside BlastFX, RainFX and AtmosFX.
 
 | | |
 |---|---|
-| ![Storm sea in a 25 m/s wind](img/sea_storm.png) | ![Rough open water with whitecaps](img/sea_ocean_rough.png) |
-| ![River rapids over rocks with foam and spray](img/tank_river_rapids.png) | ![Water flowing around a bridge pier](img/tank_flow_around_obstacle.png) |
-| ![Calm river between its banks](img/bank_river_calm.png) | ![Dam break viewed from upstream](img/tank_dam_break.png) |
-| ![Boat wake and wash from above](img/sea_boat_wake.png) | ![Aerated water beneath a waterfall](img/tank_waterfall.png) |
+| ![Rough sea from just above the waves](img/sea_ocean_rough.png) | ![Storm swell in a 25 m/s wind](img/sea_storm.png) |
+| ![Motorboat wake at frame 125 under an AtmosFX sky](img/sea_boat_wake.png) | ![Aerated water beneath a waterfall](img/tank_waterfall.png) |
+| ![River rapids over rocks with foam and spray](img/tank_river_rapids.png) | ![Dam break viewed from upstream](img/tank_dam_break.png) |
+| ![Water flowing around a bridge pier](img/tank_flow_around_obstacle.png) | ![Calm river between its banks](img/bank_river_calm.png) |
 
-_Development preview rendered in Blender 5.3.1 with Cycles. The open seas use instanced tiles. River and tank shots demonstrate the heightfield and Mantaflow solvers. The tank scenes use Standard grids._
+_Development preview rendered in Blender 5.3.1 with Cycles. The open seas use instanced tiles. The motorboat demonstrates Dynamic Paint with AtmosFX lighting. The river and Standard tank tests show the simulation boundaries._
 
 FlowFX builds water for Blender from physical parameters instead of hand-keyframed noise. 21 SI-unit presets cover still water and ponds, ocean from calm to storm, rivers and rapids, streams, waterfalls, dam breaks, floods, tsunami bores, breaking surf and boat wakes.
 
