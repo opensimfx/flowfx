@@ -20,7 +20,6 @@ FlowFX builds water for Blender from physical parameters instead of hand-keyfram
 
 FlowFX is a paid add-on for Blender 5.2 LTS:
 
-- **[Gumroad](https://arshth.gumroad.com/l/flowfx)**
 - Superhive (formerly Blender Market): coming soon
 
 Every purchase is the complete add-on, including its full Python source under GPL-3.0-or-later, and its updates.
