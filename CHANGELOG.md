@@ -140,7 +140,7 @@ and white water, and Mantaflow bodies a new mesh bake for the smoother surface.
   and `CONTRIBUTING.md` are now published, under the shared upper-case names (`user_guide.md` -> `USER_GUIDE.md`,
   `presets_reference.md` -> `PRESETS.md`, `theory.md` -> `PHYSICS.md`, `design.md` -> `SYSTEM_DESIGN.md`,
   `development.md` -> `DEVELOPMENT.md`, `roadmap.md` -> `ROADMAP.md`, and the rest upper-cased); README renders
-  moved to `docs/img/`, the demo scene to `examples/`. Generated JSON reports stay local (`docs/*.json`).
+  moved to `img/`, the demo scene to `examples/`. Generated JSON reports stay local (`docs/*.json`).
 - The same nine docs as every add-on: the API, decision records and generated Blender bindings moved into
   `SYSTEM_DESIGN.md`; the validation report, Mantaflow validation and spikes into the new `VALIDATION.md` (the
   report tools now write their own marked sections, `tools/_docsection.py`); preview notes into `DEVELOPMENT.md`;
