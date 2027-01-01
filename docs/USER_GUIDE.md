@@ -160,3 +160,21 @@ compositor node group (`scene.compositing_node_group`) with the foam AOV and a V
 | Cache path error | Save the .blend or set an absolute cache folder in preferences; unsaved files bake into the system temp folder |
 | Caches missing after moving the project | Caches are stored relative to the .blend: move the `flowfx_cache` folder with it |
 | A 0.2 scene's river shows water on dry banks | Bake it again: 1.0 adds the riverbed on open, and the new bake writes the wet mask |
+
+## Memory and simulation controls in the development preview
+
+**Shot Quality → Auto · System Memory** checks available RAM and other unbaked domains. With
+at least 3 GiB of estimated headroom it selects Balanced. Otherwise it selects Light, including
+when the OS cannot report memory. **Restore Original** returns to the saved scene settings.
+The check runs when you press the button. It never changes quality halfway through a render.
+Estimates cannot guarantee a peak RAM limit.
+
+**Fit New Liquid Grids to Memory** in add-on preferences checks system headroom when you create
+a Mantaflow body. If Standard is too large, FlowFX selects Draft and reports the change. Explicit
+quality choices are preserved. **Fit Grid to Budget** also considers the configured RAM limit and
+cache space. If a bake would exceed the current estimate, free memory or fit the grid again.
+You can turn off the automatic check in preferences. The FLIP Fluids backend manages its own bakes.
+
+Rebake shallow-water heightfields to get foam trails. Surface velocity carries the previous frame's
+foam downstream and its strength halves every 1.5 simulation seconds. Dry cells clear immediately.
+The foam stays in the flow EXR alpha channel.
