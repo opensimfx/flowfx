@@ -7,7 +7,7 @@ alongside BlastFX, RainFX and AtmosFX.
 
 | | |
 |---|---|
-| ![Rough sea from just above the waves](img/sea_ocean_rough.png) | ![Storm swell in a 25 m/s wind](img/sea_storm.png) |
+| ![Rough sea from just above the waves](img/sea_ocean_rough.png) | ![Breaking whitecaps and spray in a 25 m/s wind](img/sea_storm.png) |
 | ![Motorboat wake with spreading foam at frame 44](img/sea_boat_wake.png) | ![Aerated water beneath a waterfall](img/tank_waterfall.png) |
 | ![River rapids over rocks with foam and spray](img/tank_river_rapids.png) | ![Dam break viewed from upstream](img/tank_dam_break.png) |
 | ![Water flowing around a bridge pier](img/tank_flow_around_obstacle.png) | ![Calm river between its banks](img/bank_river_calm.png) |
